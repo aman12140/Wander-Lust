@@ -1,0 +1,86 @@
+<nav class="navbar navbar-expand-md border-bottom sticky-top bg-white">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-solid fa-compass"></i>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Left -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/listings">Explore</a>
+        </li>
+      </ul>
+
+      <!-- Search Bar -->
+  <form
+  class="d-flex search-bar"
+  role="search"
+  method="GET"
+  action="/listings"
+>
+  <input
+    class="form-control search-input"
+    type="search"
+    name="search"
+    placeholder="Start your search"
+  >
+
+  <button class="btn search-btn" type="submit">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+</form>
+
+      <!-- Right -->
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="/listings/new">
+            Airbnb your home
+          </a>
+        </li>
+
+      <% if (!locals.currUser) { %>
+
+  <li class="nav-item">
+    <a class="nav-link" href="/signup">Sign Up</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="/login">Log In</a>
+  </li>
+
+<% } else { %>
+
+  <li class="nav-item">
+    <span class="nav-link">
+      Hello, <%= locals.currUser && locals.currUser.username %>
+    </span>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="/logout">Log Out</a>
+  </li>
+
+<% } %>
+      </ul>
+
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,241 @@
+body {
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Main Container */
+.container {
+  flex: 1;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  height: 5rem;
+  background-color: white;
+}
+
+.fa-compass {
+  color: #fe424d;
+  font-size: 2rem;
+}
+
+.nav-link {
+  color: #222222 !important;
+}
+
+/* Search Bar */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dddddd;
+  border-radius: 40px;
+  padding: 0.4rem;
+  background-color: white;
+  width: 22rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.search-bar:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.search-input {
+  border: none !important;
+  box-shadow: none !important;
+  padding-left: 1rem;
+  font-size: 0.95rem;
+}
+
+.search-input:focus {
+  box-shadow: none !important;
+}
+
+.search-btn {
+  background-color: #fe424d;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-btn:hover {
+  background-color: #e63946;
+  color: white;
+}
+
+/* ================= FILTERS ================= */
+
+#filters {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  gap: 2rem;
+  padding: 1rem 0;
+}
+
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  text-align: center;
+  min-width: 70px;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.filter:hover {
+  opacity: 1;
+}
+
+.filter i {
+  font-size: 1.2rem;
+}
+
+.filter p {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.tax-toggle {
+  border: 1px solid #dfe0e0;
+  border-radius: 1rem;
+  padding: 0.8rem;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ================= LISTING CARDS ================= */
+
+.listing-link {
+  text-decoration: none;
+}
+
+.listing-card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  height: 20rem;
+  object-fit: cover !important;
+}
+
+.listing-card:hover {
+  opacity: 0.85;
+  transition: 0.3s;
+}
+
+.card-body {
+  padding: 0;
+  padding-top: 0.5rem;
+}
+
+.card-text {
+  color: #222222;
+}
+
+/* ================= FORMS ================= */
+
+.form-control {
+  border-radius: 12px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-dark,
+.btn-danger {
+  padding: 0.6rem 1.2rem;
+}
+
+.btn-danger {
+  background-color: #fe424d;
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #e63946;
+}
+
+/* ================= FOOTER ================= */
+
+.f-info {
+  height: 8rem;
+  background-color: #ebebeb;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.f-info-socials,
+.f-info-brand,
+.f-info-links {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.f-info-socials i {
+  font-size: 1.3rem;
+  margin-right: 1rem;
+}
+
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+  margin-right: 1rem;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+
+/* ================= MAP ================= */
+
+#map {
+  width: 100%;
+  height: 400px;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 1rem;
+  }
+
+  .search-bar {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .tax-toggle {
+    display: none;
+  }
+
+  #filters {
+    gap: 1rem;
+  }
+}
+
