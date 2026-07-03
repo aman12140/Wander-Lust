@@ -101,26 +101,32 @@ module.exports.createListing = async (req, res) => {
     res.redirect(`/listings/${newListing._id}`);
 };
 
-// SHOW
 module.exports.showListing = async (req, res, next) => {
-    const { id } = req.params;
+  const { id } = req.params;
 
-    let listing;
-    try {
-        listing = await Listing.findById(id);
-    } catch (err) {
-        return next(err);
-    }
+  let listing;
+  try {
+    listing = await Listing.findById(id)
+      .populate("owner")
+      .populate({
+        path: "reviews",
+        populate: {
+          path: "author",
+        },
+      });
+  } catch (err) {
+    return next(err);
+  }
 
-    if (!listing) {
-        req.flash("error", "Listing not found!");
-        return res.redirect("/listings");
-    }
+  if (!listing) {
+    req.flash("error", "Listing not found!");
+    return res.redirect("/listings");
+  }
 
-    return res.render("listings/show.ejs", {
-        listing,
-        mapToken: process.env.MAP_TOKEN,
-    });
+  res.render("listings/show.ejs", {
+    listing,
+    mapToken: process.env.MAP_TOKEN,
+  });
 };
 
 // EDIT
