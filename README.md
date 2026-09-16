@@ -128,27 +128,7 @@ The application will run at:
 http://localhost:8080
 ```
 
----
 
-## 📸 Screenshots
-
-### Home Page
-
-(Add Screenshot Here)
-
-### Listing Details
-
-(Add Screenshot Here)
-
-### Create Listing
-
-(Add Screenshot Here)
-
-### Login Page
-
-(Add Screenshot Here)
-
----
 
 ## 🔑 Environment Variables
 
