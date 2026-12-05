@@ -9,21 +9,19 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 // ======================
-// CORE IMPORTS
+// IMPORTS
 // ======================
 const express = require("express");
 const mongoose = require("mongoose");
+const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
-const path = require("path");
 const session = require("express-session");
-
-
+const MongoStore = require("connect-mongo");
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 
-const ExpressError = require("./utils/ExpressError");
 const User = require("./models/user");
 
 const listingRouter = require("./routes/listing");
@@ -33,36 +31,18 @@ const userRouter = require("./routes/user");
 const app = express();
 
 // ======================
-// DB CONNECTION
+// DATABASE
 // ======================
 const dbUrl = process.env.ATLASDB_URL;
 
 async function main() {
-  if (!dbUrl) {
-    throw new Error("ATLASDB_URL is not defined in .env");
-  }
-
-  console.log("Connecting to MongoDB...");
-
-  await mongoose.connect(dbUrl, {
-    serverSelectionTimeoutMS: 10000,
-  });
-
+  await mongoose.connect(dbUrl);
   console.log("MongoDB Connected");
 }
 
 main().catch((err) => {
-  console.error("MongoDB Connection Error:");
-  console.error(err.message);
+  console.log(err);
 });
-
-// ======================
-// MIDDLEWARE
-// ======================
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(methodOverride("_method"));
-app.use(express.static(path.join(__dirname, "public")));
 
 // ======================
 // VIEW ENGINE
@@ -72,31 +52,38 @@ app.set("views", path.join(__dirname, "views"));
 app.engine("ejs", ejsMate);
 
 // ======================
+// MIDDLEWARE
+// ======================
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(methodOverride("_method"));
+app.use(express.static(path.join(__dirname, "public")));
+
+// ======================
 // SESSION
 // ======================
-const MongoStore = require("connect-mongo");
-
 const store = MongoStore.create({
   mongoUrl: dbUrl,
-  crypto: {
-    secret: "9fK!d@91Xz#LmQ8pVw@73nT!aZ",
-  },
-  touchAfter: 24 * 3600,
 });
 
-app.use(
-  session({
-    store,
-    secret: "9fK!d@91Xz#LmQ8pVw@73nT!aZ",
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      secure: false,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    },
-  })
-);
+store.on("error", (err) => {
+  console.log("SESSION STORE ERROR:", err);
+});
+
+const sessionOptions = {
+  store,
+  secret: process.env.SECRET || "wanderlustsecret",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    httpOnly: true,
+  },
+};
+
+app.use(session(sessionOptions));
+app.use(flash());
 
 // ======================
 // PASSPORT
@@ -104,27 +91,26 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
-// ======================
-// FLASH (MISSING IN YOUR FLOW)
-// ======================
-app.use(flash());
+passport.use(new LocalStrategy(User.authenticate()));
+
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 // ======================
-// GLOBAL LOCALS (MOST IMPORTANT)
+// GLOBAL LOCALS
 // ======================
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
-  res.locals.currUser = req.user || null;
+  res.locals.currUser = req.user;
   next();
 });
-
 
 // ======================
 // ROUTES
 // ======================
 app.get("/", (req, res) => {
-  res.render("home");
+  res.redirect("/listings");
 });
 
 app.use("/listings", listingRouter);
@@ -132,35 +118,32 @@ app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
 
 // ======================
-// DEBUG
-// ======================
-app.get("/check", (req, res) => {
-  res.send(req.user);
-});
-
-// ======================
-// 404 HANDLER
+// 404
 // ======================
 app.use((req, res) => {
-  res.status(404).send("Page Not Found");
+  res.status(404).render("error.ejs", {
+    statusCode: 404,
+    message: "Page Not Found",
+  });
 });
 
 // ======================
 // ERROR HANDLER
 // ======================
 app.use((err, req, res, next) => {
-  if (res.headersSent) return next(err);
+  console.error(err);
 
-  const statusCode = err.statusCode || 500;
+  const { statusCode = 500, message = "Something Went Wrong" } = err;
 
   res.status(statusCode).render("error.ejs", {
     statusCode,
-    message: err.message || "Something went wrong"
+    message,
   });
 });
+
 // ======================
-// START SERVER
+// SERVER
 // ======================
 app.listen(3000, () => {
-  console.log("Server Running On Port 3000");
+  console.log("Server running on port 3000");
 });
